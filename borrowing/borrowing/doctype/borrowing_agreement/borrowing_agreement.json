@@ -1,0 +1,471 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-22 22:00:00.000000",
+ "docstatus": 0,
+ "doctype": "DocType",
+ "document_type": "Document",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "lender_type",
+  "lender",
+  "lender_name",
+  "column_break_1",
+  "company",
+  "agreement_date",
+  "lender_reference",
+  "status",
+  "terms_section",
+  "principal_amount",
+  "interest_rate",
+  "day_count_basis",
+  "withholding_tax_rate",
+  "column_break_3",
+  "repayment_method",
+  "repayment_frequency",
+  "number_of_instalments",
+  "expected_receipt_date",
+  "first_repayment_date",
+  "purpose_section",
+  "purpose",
+  "repayment_schedule_tab",
+  "repayment_schedule",
+  "total_scheduled_interest",
+  "column_break_5",
+  "maturity_date",
+  "balances_tab",
+  "received_date",
+  "principal_paid",
+  "principal_outstanding",
+  "last_accrual_date",
+  "column_break_6",
+  "interest_accrued",
+  "interest_paid",
+  "interest_outstanding",
+  "total_outstanding",
+  "accounting_tab",
+  "bank_account",
+  "principal_account",
+  "interest_payable_account",
+  "interest_expense_account",
+  "column_break_7",
+  "fee_account",
+  "penalty_account",
+  "withholding_tax_account",
+  "cost_center",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "BOR-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "no_copy": 1,
+   "options": "BOR-.YYYY.-.#####",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "default": "Supplier",
+   "description": "Only party types that are payable, such as Supplier, Shareholder or Employee.",
+   "fieldname": "lender_type",
+   "fieldtype": "Link",
+   "label": "Lender Type",
+   "options": "Party Type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "lender",
+   "fieldtype": "Dynamic Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Lender",
+   "options": "lender_type",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "lender_name",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "label": "Lender Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "remember_last_selected_value": 1,
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "agreement_date",
+   "fieldtype": "Date",
+   "label": "Agreement Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "lender_reference",
+   "fieldtype": "Data",
+   "label": "Lender's Reference / Facility No"
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Draft\nAwaiting Funds\nActive\nOverdue\nClosed\nCancelled",
+   "read_only": 1
+  },
+  {
+   "fieldname": "terms_section",
+   "fieldtype": "Section Break",
+   "label": "Terms"
+  },
+  {
+   "fieldname": "principal_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Principal Amount",
+   "non_negative": 1,
+   "options": "Company:company:default_currency",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "interest_rate",
+   "fieldtype": "Percent",
+   "label": "Interest Rate (% per Year)",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "default": "Actual/365",
+   "description": "How the lender counts days. Check the facility letter. 30/360 treats every month as 30 days.",
+   "fieldname": "day_count_basis",
+   "fieldtype": "Select",
+   "label": "Day Count Basis",
+   "options": "Actual/365\nActual/360\n30/360",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "description": "Deducted from interest when it is paid to the lender.",
+   "fieldname": "withholding_tax_rate",
+   "fieldtype": "Percent",
+   "label": "Withholding Tax on Interest (%)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Equal Principal",
+   "fieldname": "repayment_method",
+   "fieldtype": "Select",
+   "label": "Repayment Method",
+   "options": "Equal Principal\nEqual Instalments\nPrincipal at Maturity",
+   "reqd": 1
+  },
+  {
+   "default": "Monthly",
+   "fieldname": "repayment_frequency",
+   "fieldtype": "Select",
+   "label": "Repayment Frequency",
+   "options": "Monthly\nQuarterly\nHalf-Yearly\nYearly",
+   "reqd": 1
+  },
+  {
+   "default": "12",
+   "fieldname": "number_of_instalments",
+   "fieldtype": "Int",
+   "label": "Number Of Instalments",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "description": "Used for the draft schedule. The schedule is recalculated from the actual date when the funds are received.",
+   "fieldname": "expected_receipt_date",
+   "fieldtype": "Date",
+   "label": "Expected Receipt Date",
+   "reqd": 1
+  },
+  {
+   "description": "Leave blank for one period after the expected receipt date.",
+   "fieldname": "first_repayment_date",
+   "fieldtype": "Date",
+   "label": "First Repayment Date"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "purpose_section",
+   "fieldtype": "Section Break",
+   "label": "Purpose"
+  },
+  {
+   "fieldname": "purpose",
+   "fieldtype": "Small Text",
+   "label": "Purpose of Borrowing"
+  },
+  {
+   "fieldname": "repayment_schedule_tab",
+   "fieldtype": "Tab Break",
+   "label": "Repayment Schedule"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "repayment_schedule",
+   "fieldtype": "Table",
+   "label": "Repayment Schedule",
+   "no_copy": 1,
+   "options": "Borrowing Repayment Schedule",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "total_scheduled_interest",
+   "fieldtype": "Currency",
+   "label": "Total Scheduled Interest",
+   "no_copy": 1,
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "maturity_date",
+   "fieldtype": "Date",
+   "label": "Maturity Date",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "balances_tab",
+   "fieldtype": "Tab Break",
+   "label": "Balances"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "received_date",
+   "fieldtype": "Date",
+   "label": "Received Date",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "principal_paid",
+   "fieldtype": "Currency",
+   "label": "Principal Paid",
+   "no_copy": 1,
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "principal_outstanding",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Principal Outstanding",
+   "no_copy": 1,
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "last_accrual_date",
+   "fieldtype": "Date",
+   "label": "Interest Accrued Up To",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "interest_accrued",
+   "fieldtype": "Currency",
+   "label": "Interest Accrued",
+   "no_copy": 1,
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "interest_paid",
+   "fieldtype": "Currency",
+   "label": "Interest Paid",
+   "no_copy": 1,
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "interest_outstanding",
+   "fieldtype": "Currency",
+   "label": "Interest Payable",
+   "no_copy": 1,
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "total_outstanding",
+   "fieldtype": "Currency",
+   "label": "Total Outstanding",
+   "no_copy": 1,
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "accounting_tab",
+   "fieldtype": "Tab Break",
+   "label": "Accounting"
+  },
+  {
+   "fieldname": "bank_account",
+   "fieldtype": "Link",
+   "label": "Bank / Cash Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "principal_account",
+   "fieldtype": "Link",
+   "label": "Principal Payable Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "interest_payable_account",
+   "fieldtype": "Link",
+   "label": "Interest Payable Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "interest_expense_account",
+   "fieldtype": "Link",
+   "label": "Interest Expense Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fee_account",
+   "fieldtype": "Link",
+   "label": "Borrowing Fee Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "penalty_account",
+   "fieldtype": "Link",
+   "label": "Penalty Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "withholding_tax_account",
+   "fieldtype": "Link",
+   "label": "Withholding Tax Payable Account",
+   "mandatory_depends_on": "eval:doc.withholding_tax_rate>0",
+   "options": "Account"
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Borrowing Agreement",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "idx": 0,
+ "is_submittable": 1,
+ "links": [
+  {
+   "link_doctype": "Borrowing Receipt",
+   "link_fieldname": "borrowing_agreement"
+  },
+  {
+   "link_doctype": "Borrowing Interest Accrual",
+   "link_fieldname": "borrowing_agreement"
+  },
+  {
+   "link_doctype": "Borrowing Repayment",
+   "link_fieldname": "borrowing_agreement"
+  }
+ ],
+ "modified": "2026-12-22 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Borrowing",
+ "name": "Borrowing Agreement",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "lender_name,company,status",
+ "show_title_field_in_link": 0,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "lender_name",
+ "track_changes": 1
+}

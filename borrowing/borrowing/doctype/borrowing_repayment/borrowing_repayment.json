@@ -1,0 +1,275 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-22 22:00:00.000000",
+ "docstatus": 0,
+ "doctype": "DocType",
+ "document_type": "Document",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "borrowing_agreement",
+  "lender_type",
+  "lender",
+  "lender_name",
+  "column_break_1",
+  "company",
+  "posting_date",
+  "amount_due_on_payment_date_section",
+  "instalment_due",
+  "column_break_3",
+  "payoff_amount",
+  "payment_section",
+  "amount",
+  "penalty_amount",
+  "bank_account",
+  "reference_no",
+  "reference_date",
+  "column_break_5",
+  "interest_paid",
+  "principal_paid",
+  "withholding_tax_rate",
+  "withholding_tax_amount",
+  "net_amount",
+  "section_break_6",
+  "journal_entry",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "BREP-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "no_copy": 1,
+   "options": "BREP-.YYYY.-.#####",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "borrowing_agreement",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Borrowing Agreement",
+   "options": "Borrowing Agreement",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "borrowing_agreement.lender_type",
+   "fieldname": "lender_type",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Lender Type",
+   "options": "Party Type",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "borrowing_agreement.lender",
+   "fieldname": "lender",
+   "fieldtype": "Dynamic Link",
+   "in_standard_filter": 1,
+   "label": "Lender",
+   "options": "lender_type",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "borrowing_agreement.lender_name",
+   "fieldname": "lender_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Lender Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "borrowing_agreement.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Payment Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amount_due_on_payment_date_section",
+   "fieldtype": "Section Break",
+   "label": "Amount Due on Payment Date"
+  },
+  {
+   "fieldname": "instalment_due",
+   "fieldtype": "Currency",
+   "label": "Instalments Due",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "payoff_amount",
+   "fieldtype": "Currency",
+   "label": "Amount to Settle in Full",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "payment_section",
+   "fieldtype": "Section Break",
+   "label": "Payment"
+  },
+  {
+   "description": "Total settled with the lender, before withholding tax.",
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount Settled",
+   "non_negative": 1,
+   "options": "Company:company:default_currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "penalty_amount",
+   "fieldtype": "Currency",
+   "label": "Penalty Included",
+   "non_negative": 1,
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "bank_account",
+   "fieldtype": "Link",
+   "label": "Bank / Cash Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "reference_no",
+   "fieldtype": "Data",
+   "label": "Bank Reference No"
+  },
+  {
+   "fieldname": "reference_date",
+   "fieldtype": "Date",
+   "label": "Bank Reference Date"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "interest_paid",
+   "fieldtype": "Currency",
+   "label": "Interest Paid",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "principal_paid",
+   "fieldtype": "Currency",
+   "label": "Principal Paid",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "borrowing_agreement.withholding_tax_rate",
+   "fieldname": "withholding_tax_rate",
+   "fieldtype": "Percent",
+   "label": "Withholding Tax Rate",
+   "read_only": 1
+  },
+  {
+   "fieldname": "withholding_tax_amount",
+   "fieldtype": "Currency",
+   "label": "Withholding Tax",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "net_amount",
+   "fieldtype": "Currency",
+   "label": "Net Paid from Bank",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "journal_entry",
+   "fieldtype": "Link",
+   "label": "Journal Entry",
+   "no_copy": 1,
+   "options": "Journal Entry",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Borrowing Repayment",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "idx": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-22 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Borrowing",
+ "name": "Borrowing Repayment",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "lender_name",
+ "track_changes": 1
+}
