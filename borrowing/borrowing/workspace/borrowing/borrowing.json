@@ -1,0 +1,148 @@
+{
+ "app": "borrowing",
+ "charts": [],
+ "content": "[{\"id\": \"bornc0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Borrowed Principal Outstanding\", \"col\": 4}}, {\"id\": \"bornc1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Borrowing Interest Payable\", \"col\": 4}}, {\"id\": \"bornc2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Overdue Borrowings\", \"col\": 4}}, {\"id\": \"borsp0\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"borcd0\", \"type\": \"card\", \"data\": {\"card_name\": \"Transactions\", \"col\": 4}}, {\"id\": \"borcd1\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"borcd2\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
+ "creation": "2026-12-22 22:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "landmark",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Borrowing",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Transactions",
+   "link_count": 4,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Borrowing Agreement",
+   "link_count": 0,
+   "link_to": "Borrowing Agreement",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Borrowing Receipt",
+   "link_count": 0,
+   "link_to": "Borrowing Receipt",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Borrowing Interest Accrual",
+   "link_count": 0,
+   "link_to": "Borrowing Interest Accrual",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Borrowing Repayment",
+   "link_count": 0,
+   "link_to": "Borrowing Repayment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 3,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Borrowing Outstanding",
+   "link_count": 0,
+   "link_to": "Borrowing Outstanding",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Borrowing Repayments Due",
+   "link_count": 0,
+   "link_to": "Borrowing Repayments Due",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Borrowing Interest Expense",
+   "link_count": 0,
+   "link_to": "Borrowing Interest Expense",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup",
+   "link_count": 1,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Borrowing Settings",
+   "link_count": 0,
+   "link_to": "Borrowing Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-22 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Borrowing",
+ "name": "Borrowing",
+ "number_cards": [
+  {
+   "label": "Borrowed Principal Outstanding",
+   "number_card_name": "Borrowed Principal Outstanding"
+  },
+  {
+   "label": "Borrowing Interest Payable",
+   "number_card_name": "Borrowing Interest Payable"
+  },
+  {
+   "label": "Overdue Borrowings",
+   "number_card_name": "Overdue Borrowings"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 30.0,
+ "shortcuts": [],
+ "title": "Borrowing",
+ "type": "Workspace"
+}
