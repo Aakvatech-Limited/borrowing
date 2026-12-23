@@ -1,0 +1,22 @@
+{
+ "app": "borrowing",
+ "creation": "2026-12-22 22:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "landmark",
+   "link_to": "Borrowing",
+   "link_type": "Sidebar",
+   "title": "Borrowing"
+  }
+ ],
+ "modified": "2026-12-22 22:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "borrowing",
+ "owner": "Administrator",
+ "standard": 1
+}

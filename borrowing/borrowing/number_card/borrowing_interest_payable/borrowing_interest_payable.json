@@ -1,0 +1,22 @@
+{
+ "aggregate_function_based_on": "interest_outstanding",
+ "creation": "2026-12-22 22:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "document_type": "Borrowing Agreement",
+ "dynamic_filters_json": "[[\"Borrowing Agreement\",\"company\",\"=\",\"frappe.defaults.get_user_default(\\\"Company\\\")\"]]",
+ "filters_json": "[[\"Borrowing Agreement\", \"docstatus\", \"=\", 1]]",
+ "function": "Sum",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "label": "Borrowing Interest Payable",
+ "modified": "2026-12-22 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Borrowing",
+ "name": "Borrowing Interest Payable",
+ "owner": "Administrator",
+ "show_percentage_stats": 0,
+ "stats_time_interval": "Monthly",
+ "type": "Document Type"
+}

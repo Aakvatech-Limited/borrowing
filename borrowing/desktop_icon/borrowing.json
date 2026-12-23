@@ -1,0 +1,21 @@
+{
+ "app": "borrowing",
+ "creation": "2026-12-22 22:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Desktop Icon",
+ "hidden": 0,
+ "icon": "landmark",
+ "icon_type": "Link",
+ "idx": 0,
+ "label": "Borrowing",
+ "link_to": "Borrowing",
+ "link_type": "Workspace Sidebar",
+ "logo_url": "/assets/borrowing/images/borrowing-logo.svg",
+ "modified": "2026-12-22 22:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "Borrowing",
+ "owner": "Administrator",
+ "restrict_removal": 0,
+ "roles": [],
+ "standard": 1
+}
